@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="Calculator13.Android/Calculator13.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Calculator13.Browser/Calculator13.Browser.csproj" />
+  <Project Path="Calculator13.Desktop/Calculator13.Desktop.csproj" />
+  <Project Path="Calculator13.iOS/Calculator13.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Calculator13/Calculator13.csproj" />
+</Solution>

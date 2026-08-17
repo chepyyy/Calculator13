@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Calculator13.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="804" d:DesignHeight="700"
+             x:Class="Calculator13.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+        to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <UserControl.Styles>
+        <Style Selector="vm|CustomButton">
+            <Setter Property="BackgroundColor" Value="Gray" />
+        </Style>
+        <Style Selector="vm|CustomButton:pointerover">
+            <Setter Property="BackgroundColor" Value="DarkGray" />
+        </Style>
+        <Style Selector="vm|CustomButton:pointerover:pressed">
+            <Setter Property="BackgroundColor" Value="#1EA9A9A9" />
+        </Style>
+        <Style Selector="vm|CenterButton">
+            <Setter Property="BackgroundColor" Value="Gray" />
+        </Style>
+        <Style Selector="vm|CenterButton:pointerover">
+            <Setter Property="BackgroundColor" Value="DarkGray" />
+        </Style>
+        <Style Selector="vm|CenterButton:pointerover:pressed">
+            <Setter Property="BackgroundColor" Value="#1EA9A9A9" />
+        </Style>
+        <Style Selector="SelectableTextBlock">
+            <Setter Property="Foreground" Value="Black" />
+        </Style>
+        <Style Selector="SelectableTextBlock">
+            <Setter Property="FontSize" Value="24" />
+        </Style>
+
+    </UserControl.Styles>
+
+    <Grid >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="600" MinWidth="400"  />
+            <ColumnDefinition Width="4" />
+            <ColumnDefinition Width="*" MinWidth="400"  />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Background="#79ADE6C7" BorderBrush="Black" BorderThickness="2">
+            <vm:CalculatorPanel Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Name="ButtonPanel" radiusOffset="100" >
+            </vm:CalculatorPanel>
+        </Border>
+        <GridSplitter Grid.Column="1" Grid.RowSpan="2" Background="Gray" ResizeDirection="Columns" DragIncrement="5" ShowsPreview="False" />
+        <Border Grid.Column="2" Grid.Row="0" BorderBrush="Black" BorderThickness="2">
+            <SelectableTextBlock Grid.Column="2" Grid.Row="0" Background="#ECFFEBCD" Text="{Binding TextAreaLog}">
+                <SelectableTextBlock.ContextMenu>
+                <ContextMenu>
+                <MenuItem Header="Clear log" Command="{Binding ClearLogPanelCommand}"></MenuItem>
+                </ContextMenu>
+                </SelectableTextBlock.ContextMenu>
+            </SelectableTextBlock>
+        </Border>
+        <Border Grid.Column="2" Grid.Row="1" BorderBrush="Black" BorderThickness="2">
+            <SelectableTextBlock Grid.Column="2" Grid.Row="1" Background="BurlyWood" Text="{Binding OperationLine}"></SelectableTextBlock>
+        </Border>
+    </Grid>
+</UserControl>
